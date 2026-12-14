@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "description": "기능 ID <-> 소스코드 매핑 원본(기계 판독). 사람이 읽는 표는 docs/FEATURE_MAP.md가 이 파일에서 생성한다. 테스트 <-> 기능은 테스트 코드의 @covers가 원본이다.",
+  "app_root": "bakerydemo/bakerydemo",
+  "notes": [
+    "경로는 저장소 루트 기준이고 $APP는 app_root로 바뀐다. 와일드카드: * 는 한 단계, ** 는 여러 단계.",
+    "direct = 기능을 직접 구성하는 코드, indirect = 기능이 의존하는 다른 기능의 코드.",
+    "shared = 여러 기능이 함께 쓰는 코드. 이 파일이 바뀌면 consumers 기능 전체가 영향 범위가 된다.",
+    "global = 바뀌면 영향 범위를 확정할 수 없어 전체 테스트를 실행하는 파일.",
+    "ignore = 테스트 대상이 아닌 파일(사유 필수)."
+  ],
+  "features": {
+    "F-HOME-001": {"direct": ["$APP/base/models.py", "$APP/templates/base/home_page.html"]},
+    "F-HOME-002": {"direct": ["$APP/base/models.py", "$APP/templates/base/home_page.html"]},
+    "F-HOME-003": {"direct": ["$APP/base/models.py", "$APP/templates/base/home_page.html"], "indirect": ["$APP/blog/models.py", "$APP/breads/models.py", "$APP/locations/models.py"]},
+    "F-HOME-004": {"direct": ["$APP/base/models.py", "$APP/templates/base/home_page.html"]},
+
+    "F-PAGE-001": {"direct": ["$APP/base/models.py", "$APP/templates/base/standard_page.html", "$APP/templates/base/include/header.html"]},
+    "F-PAGE-002": {"direct": ["$APP/base/models.py", "$APP/templates/base/standard_page.html", "$APP/templates/base/include/header.html"]},
+
+    "F-GALLERY-001": {"direct": ["$APP/base/models.py", "$APP/templates/base/gallery_page.html", "$APP/templates/base/include/header-hero.html"]},
+    "F-GALLERY-002": {"direct": ["$APP/base/models.py", "$APP/templates/base/gallery_page.html", "$APP/templates/tags/gallery.html", "$APP/base/templatetags/gallery_tags.py"]},
+    "F-GALLERY-003": {"direct": ["$APP/base/models.py"]},
+
+    "F-FORM-001": {"direct": ["$APP/base/models.py", "$APP/templates/base/form_page.html", "$APP/templates/base/include/header-hero.html"]},
+    "F-FORM-002": {"direct": ["$APP/base/models.py", "$APP/templates/base/form_page.html", "$APP/templates/base/form_page_landing.html"]},
+    "F-FORM-003": {"direct": ["$APP/base/models.py", "$APP/templates/base/form_page.html"]},
+    "F-FORM-004": {"direct": ["$APP/base/models.py"]},
+    "F-FORM-005": {"direct": ["$APP/templates/base/form_page.html"]},
+
+    "F-PEOPLE-001": {"direct": ["$APP/base/models.py"]},
+    "F-PEOPLE-002": {"direct": ["$APP/base/models.py", "$APP/base/wagtail_hooks.py"]},
+
+    "F-BLOG-001": {"direct": ["$APP/blog/models.py", "$APP/templates/blog/blog_index_page.html", "$APP/templates/base/include/header-index.html"]},
+    "F-BLOG-002": {"direct": ["$APP/blog/models.py", "$APP/templates/blog/blog_page.html", "$APP/templates/base/include/header-hero.html"]},
+    "F-BLOG-003": {"direct": ["$APP/blog/models.py", "$APP/templates/blog/blog_index_page.html"]},
+    "F-BLOG-004": {"direct": ["$APP/blog/models.py"]},
+    "F-BLOG-005": {"direct": ["$APP/blog/models.py", "$APP/templates/blog/blog_index_page.html"]},
+    "F-BLOG-006": {"direct": ["$APP/blog/models.py", "$APP/templates/blog/blog_page.html"], "indirect": ["$APP/base/models.py"]},
+    "F-BLOG-007": {"direct": ["$APP/templates/blog/blog_index_page.html"]},
+
+    "F-BREAD-001": {"direct": ["$APP/breads/models.py", "$APP/templates/breads/breads_index_page.html"]},
+    "F-BREAD-002": {"direct": ["$APP/breads/models.py", "$APP/templates/breads/breads_index_page.html", "$APP/templates/includes/pagination.html"]},
+    "F-BREAD-003": {"direct": ["$APP/breads/models.py", "$APP/templates/breads/bread_page.html"]},
+    "F-BREAD-004": {"direct": ["$APP/breads/models.py"]},
+    "F-BREAD-005": {"direct": ["$APP/breads/models.py", "$APP/templates/breads/bread_page.html", "$APP/templates/breads/breads_index_page.html"]},
+    "F-BREAD-006": {"direct": ["$APP/breads/models.py"]},
+    "F-BREAD-007": {"direct": ["$APP/templates/breads/breads_index_page.html", "$APP/templates/includes/pagination.html"]},
+
+    "F-LOCATION-001": {"direct": ["$APP/locations/models.py", "$APP/templates/locations/location_page.html"]},
+    "F-LOCATION-002": {"direct": ["$APP/locations/models.py", "$APP/locations/choices.py"]},
+    "F-LOCATION-003": {"direct": ["$APP/locations/models.py", "$APP/templates/locations/locations_index_page.html"]},
+    "F-LOCATION-004": {"direct": ["$APP/locations/models.py", "$APP/locations/choices.py", "$APP/templates/locations/location_page.html"]},
+    "F-LOCATION-005": {"direct": ["$APP/locations/models.py", "$APP/templates/locations/location_page.html"]},
+    "F-LOCATION-006": {"direct": ["$APP/locations/models.py"]},
+    "F-LOCATION-007": {"direct": ["$APP/locations/models.py", "$APP/templates/locations/locations_index_page.html"]},
+
+    "F-SEARCH-001": {"direct": ["$APP/search/views.py", "$APP/templates/search/search_results.html"], "indirect": ["$APP/blog/models.py", "$APP/breads/models.py", "$APP/locations/models.py"]},
+    "F-SEARCH-002": {"direct": ["$APP/search/views.py", "$APP/templates/search/search_results.html"], "indirect": ["$APP/blog/models.py", "$APP/breads/models.py", "$APP/locations/models.py"]},
+    "F-SEARCH-003": {"direct": ["$APP/search/views.py"]},
+    "F-SEARCH-004": {"direct": ["$APP/templates/includes/header.html", "$APP/search/views.py"]},
+    "F-SEARCH-005": {"direct": ["$APP/templates/search/search_results.html"]},
+    "F-SEARCH-006": {"direct": ["$APP/search/views.py"], "indirect": ["$APP/blog/models.py", "$APP/breads/models.py", "$APP/locations/models.py"]},
+    "F-SEARCH-007": {"direct": ["$APP/search/views.py"]},
+    "F-SEARCH-008": {"direct": ["$APP/search/views.py"]},
+
+    "F-API-001": {"direct": ["$APP/api.py"]},
+    "F-API-002": {"direct": ["$APP/api.py"]},
+    "F-API-003": {"direct": ["$APP/api.py"]},
+    "F-API-004": {"direct": ["$APP/api.py"]},
+    "F-API-005": {"direct": ["$APP/api.py"]},
+
+    "F-SITEMAP-001": {"direct": ["$APP/urls.py"]},
+    "F-SITEMAP-002": {"direct": ["$APP/urls.py"]},
+
+    "F-ADMIN-001": {"direct": ["$APP/urls.py"]},
+    "F-ADMIN-002": {"direct": ["$APP/urls.py"]},
+    "F-ADMIN-003": {"direct": ["$APP/urls.py"]},
+    "F-ADMIN-004": {"direct": ["$APP/base/models.py", "$APP/blog/models.py", "$APP/breads/models.py", "$APP/locations/models.py"]},
+    "F-ADMIN-005": {"direct": ["$APP/base/wagtail_hooks.py"], "indirect": ["$APP/base/models.py", "$APP/breads/models.py"]},
+    "F-ADMIN-006": {"direct": ["$APP/base/models.py", "$APP/blog/models.py", "$APP/breads/models.py", "$APP/locations/models.py"]},
+
+    "F-NAV-001": {"direct": ["$APP/base/templatetags/navigation_tags.py", "$APP/templates/tags/top_menu.html", "$APP/templates/includes/header.html"]},
+    "F-NAV-002": {"direct": ["$APP/base/templatetags/navigation_tags.py", "$APP/templates/tags/top_menu_children.html"]},
+    "F-NAV-003": {"direct": ["$APP/base/templatetags/navigation_tags.py", "$APP/templates/tags/breadcrumbs.html"]},
+    "F-NAV-004": {"direct": ["$APP/base/templatetags/navigation_tags.py", "$APP/templates/base/include/footer_text.html", "$APP/templates/includes/footer.html", "$APP/base/models.py"]},
+    "F-NAV-005": {"direct": ["$APP/templates/includes/header.html", "$APP/templates/base.html"]},
+
+    "F-BLOCK-001": {"direct": ["$APP/base/blocks.py", "$APP/templates/blocks/heading_block.html"]},
+    "F-BLOCK-002": {"direct": ["$APP/base/blocks.py", "$APP/templates/blocks/image_block.html"]},
+    "F-BLOCK-003": {"direct": ["$APP/base/blocks.py", "$APP/templates/blocks/blockquote.html"]},
+    "F-BLOCK-004": {"direct": ["$APP/base/blocks.py", "$APP/templates/blocks/paragraph_block.html"]},
+    "F-BLOCK-005": {"direct": ["$APP/base/blocks.py", "$APP/templates/blocks/embed_block.html"]},
+
+    "F-ERROR-001": {"direct": ["$APP/templates/404.html", "$APP/templates/500.html"]},
+    "F-ERROR-002": {"direct": ["$APP/urls.py"]},
+    "F-ERROR-003": {"direct": ["$APP/urls.py"]},
+
+    "F-DATA-001": {"direct": ["$APP/base/management/commands/load_initial_data.py", "$APP/base/fixtures/**"]},
+    "F-DATA-002": {"direct": ["$APP/settings/production.py"]}
+  },
+
+  "shared": [
+    {
+      "name": "LAYOUT",
+      "reason": "모든 화면의 공통 틀(헤더·푸터·메뉴·빵부스러기·메시지)",
+      "paths": [
+        "$APP/templates/base.html",
+        "$APP/templates/includes/head.html",
+        "$APP/templates/includes/header.html",
+        "$APP/templates/includes/footer.html",
+        "$APP/templates/includes/messages.html",
+        "$APP/templates/base/include/footer_text.html",
+        "$APP/templates/tags/top_menu.html",
+        "$APP/templates/tags/top_menu_children.html",
+        "$APP/templates/tags/breadcrumbs.html",
+        "$APP/base/templatetags/navigation_tags.py"
+      ],
+      "consumers": ["F-HOME-*", "F-PAGE-*", "F-GALLERY-*", "F-FORM-*", "F-BLOG-*", "F-BREAD-*", "F-LOCATION-*", "F-SEARCH-*", "F-NAV-*", "F-ERROR-001"]
+    },
+    {
+      "name": "BLOCKS",
+      "reason": "스트림 본문 블록(정의와 템플릿)을 쓰는 모든 페이지",
+      "paths": ["$APP/base/blocks.py", "$APP/templates/blocks/*.html"],
+      "consumers": ["F-HOME-*", "F-PAGE-*", "F-GALLERY-*", "F-FORM-*", "F-BLOG-*", "F-BREAD-*", "F-LOCATION-*", "F-BLOCK-*"]
+    },
+    {
+      "name": "HEADERS",
+      "reason": "페이지 상단(제목·대표 이미지) 공통 조각",
+      "paths": ["$APP/templates/base/include/header.html", "$APP/templates/base/include/header-hero.html", "$APP/templates/base/include/header-index.html"],
+      "consumers": ["F-PAGE-*", "F-GALLERY-*", "F-FORM-*", "F-BLOG-*"]
+    }
+  ],
+
+  "global": {
+    "reason": "바뀌면 영향 범위를 확정할 수 없다(설정·의존성·URL·DB 구조·테스트 공통 도구) → 전체 테스트",
+    "paths": [
+      "$APP/settings/*.py",
+      "$APP/urls.py",
+      "$APP/wsgi.py",
+      "$APP/**/migrations/*.py",
+      "bakerydemo/manage.py",
+      "bakerydemo/requirements.txt",
+      "bakerydemo/requirements/*.txt",
+      "bakerydemo/runtime.txt",
+      "$APP/tests/__init__.py",
+      "$APP/tests/base.py",
+      "$APP/tests/factories.py",
+      "$APP/tests/asserts.py",
+      "$APP/tests/ids.py",
+      "$APP/tests/cases.py",
+      "$APP/tests/fixtures.py"
+    ]
+  },
+
+  "ignore": [
+    {"reason": "문서·도구·키트·스킬(앱 동작과 무관). 바뀌면 check_ids·check_map만 다시 돌린다", "paths": ["docs/**", "tools/**", "setup/**", "optional-skills/**", ".claude/**", "bakerydemo/.claude/**", "*.md", "*.txt", ".gitignore", "bakerydemo/readme.md", "bakerydemo/contributing.md", "bakerydemo/LICENSE"]},
+    {"reason": "배포·CI·개발 환경 파일(테스트가 쓰지 않음)", "paths": ["bakerydemo/.dockerignore", "bakerydemo/.gitattributes", "bakerydemo/.gitignore", "bakerydemo/.gitpod.dockerfile", "bakerydemo/.gitpod.yml", "bakerydemo/.travis.yml", "bakerydemo/app.json", "bakerydemo/Dockerfile", "bakerydemo/docker-compose.yml", "bakerydemo/docker-entrypoint.sh", "bakerydemo/Procfile", "bakerydemo/stellar.yaml", "bakerydemo/Vagrantfile", "bakerydemo/setup.cfg", "bakerydemo/vagrant/**"]},
+    {"reason": "정적·미디어 자원(시각 전용, 화면 테스트의 대상이 아님)", "paths": ["$APP/static/**", "$APP/media/**"]},
+    {"reason": "비어 있는 패키지 표식", "paths": ["**/__init__.py"]},
+    {"reason": "사용하지 않는 템플릿(어디에서도 포함되지 않음, 의심 S-14)", "paths": ["$APP/templates/search/search_box.html", "$APP/templates/tags/sidebar_menu.html", "$APP/templates/tags/table_of_contents_menu.html"]},
+    {"reason": "설정 예시 파일(실행되지 않음)", "paths": ["$APP/settings/local.py.example", "$APP/settings/local.py.docker-compose-example"]},
+    {"reason": "git 부산물(실수로 저장소에 올라간 중첩 .git 사본)", "paths": ["**/.git_nested_bak/**"]}
+  ]
+}
