@@ -2,7 +2,7 @@
 import datetime
 
 from django.core.files.base import ContentFile
-from wagtail.core.models import Page, Site
+from wagtail.models import Page, Site
 
 from bakerydemo.base.models import (
     FormField, FormPage, GalleryPage, HomePage, People, StandardPage,
