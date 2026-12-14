@@ -162,7 +162,10 @@ Fixture·Factory·Parameterized Testing의 상세 설계 기준, 재사용 우�
 5. ✅ 특성화 테스트 24개 작성, 전체 회귀 통과
 6. ✅ 기능-코드-테스트 매핑(§9): `docs/feature_map.json`, `tools/check_map.py`, `tools/select_tests.py`, `docs/FEATURE_MAP.md`
 
-다음: 신규 DOMAIN(NAV·BLOCK·ERROR·DATA) 승인 → 예정 기능 50개의 `features.md` 등록과 테스트 구축(등록과 같은 변경에서 매핑 갱신). 이후 Wagtail/Django 업그레이드 계획은 사용자 승인 후 수립한다.
+7. ✅ S1 안전망 보강: 신규 DOMAIN 승인(결정 0001), 기능 51개 등록, 테스트 63개, 전체 회귀 통과
+8. ✅ S2a Wagtail 2.16 → 3.0(Django 4.0, Python 3.10 유지): 전체 회귀 63개 통과. 로드맵 `docs/ROADMAP.md`
+
+다음: S2b 이후(Wagtail 4.x → 5.2 → 6.3 → 7.0, Django 4.2 → 5.2, Python 3.12)는 사용자 지시로 중단했다. 재개 시 `docs/ROADMAP.md` §5·§7과 중단된 작업 보존본(`git stash list`)을 따른다. 남은 예정 기능 22개(`features.md` 미등록)는 테스트 구축 대기.
 
 ## 8. Skill 구축 표준
 

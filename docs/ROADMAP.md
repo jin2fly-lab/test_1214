@@ -453,7 +453,8 @@ bakerydemo\.venv\Scripts\python.exe tools\select_tests.py --final --run   # 전�
 | 하위 단계 | 상태 | 기록 위치 |
 |---|---|---|
 | S1 | ✅ 완료(게이트 통과) | 아래 「[S1] 기록」 |
-| S2a ~ S2d | 미착수 | |
+| S2a | ✅ 완료(Wagtail 3.0.3 · Django 4.0.10 · Py 3.10) — 전체 회귀 63개 통과, `check` 이슈 0, `makemigrations --check` 변경 없음, 복사 DB `migrate` 성공(커밋 `f3b9061`) | 아래 「[S2a] 기록」 |
+| S2b ~ S2d | ⏸ 중단(사용자 지시 2026-12-14: 진행 완료분까지만 반영) | 미착수. 시간 단축 시도로 목표 스택 직행을 시작했으나 `wagtailfontawesome`의 `pkg_resources` 비호환에서 멈췄고 **미검증 상태라 stash로 보존**(`git stash list`의 「wip: 목표 스택…」) |
 | S3a ~ S3d | 미착수 | |
 | S4a ~ S4d | 미착수 | |
 | S5a ~ S5c | 미착수 | |
@@ -483,6 +484,15 @@ bakerydemo\.venv\Scripts\python.exe tools\select_tests.py --final --run   # 전�
 - 미작성(범위 밖): F-DATA-001(파괴적 명령, 별도 승인), F-DATA-002 및 나머지 예정 22개(P2)
 - 기능 보존: 보존(앱 코드 변경 0) / 잔여 위험: 기능 22개(P2)는 테스트 없음, `test_errors.py`가 `urls.py`를 재실행하며 `sys.modules`를 다룸(병렬 도입 시 재확인)
 - 게이트: G1 ☑ G2 ☑ G3 ☑ G4 ☑(`makemigrations`/`check`는 변경 없음) G5 ☑(해당 없음) G6 ☑ G7 ☑(사용자 지시 「추천방향으로 진행」) → **통과**
+
+#### [S2a] 기록 — Wagtail 2.16 → 3.0 (2026-12-14, 브랜치 `modernize/s2-wagtail-4.1`, 커밋 `f3b9061`)
+- 변경: `requirements/base.txt`(wagtail 3.0.x) · `wagtail updatemodulepaths`(앱 코드 10개 + `tests/factories.py` 1개 + 옛 마이그레이션 8개, **경로 치환만**, D-2·D-4) · 특수 패널 4종 → `FieldPanel` · `StreamField` 7곳 `use_json_field=True` · `BASE_URL` → `WAGTAILADMIN_BASE_URL` · 새 마이그레이션 4개(base 0007, blog 0004, breads 0004, locations 0005; `blog/0004`의 태그 불일치도 함께 정리됨, D-8)
+- 설치 변경: wagtail 2.16.3 → 3.0.3, django-modelcluster 5.3 → 6.3, django-permissionedforms 0.1 추가 (Django 4.0.10 · taggit 2.1.0 유지)
+- 검증(출력): `check_ids` 통과(기능 51 · 테스트 63) · `check_map` 통과(누락 0) · `manage.py check` 이슈 0 · `makemigrations --check` 변경 없음 · 전체 회귀 `Ran 63 tests … OK` · 복사 DB(`migrate` 10개 적용 OK, 본문 컬럼 길이 전후 동일)
+- 남은 경고: `RemovedInDjango50Warning`(USE_L10N), Pillow `ANTIALIAS`(willow 1.4.1), `pkg_resources`
+- 테스트 인프라 변경(D-4): `tests/factories.py` 임포트 경로 1줄만, 단언 불변
+- 리뷰: 이 하위 단계는 사용자 시간 단축 지시로 별도 `review-diff`를 돌리지 않았다(미실행). S1 리뷰만 B.1a에 있다
+- 게이트: G1 ☑ G2 ☑ G3 ☑ G4 ☑ G5 미실행(서버 GET 생략) G6 미실행 G7 ☑(사용자 지시로 여기까지 반영)
 
 #### 기준선 (현재 상태 ✅ 2026-12-14 측정, S1 시작 전)
 - 스택: Python 3.10.22 · Django 4.0.10 · Wagtail 2.16.3 (`setup/lock-2022.txt`)
